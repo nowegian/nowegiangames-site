@@ -17,4 +17,3 @@ Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
   transparent, git-ignored), game cards from `../website_title_screens/<game>_banner.png` (the store feature graphics).
 - Store buttons: "Coming soon" ones are plain text; swap one for a link (`<a class="store" href=...>`) when that
   store release is live. Four Realms is Android only (no App Store button).
-- Never link the unlisted play folders (play-k7m2, play-r4q9) from here.
