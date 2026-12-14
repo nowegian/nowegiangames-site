@@ -5,6 +5,11 @@ Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
 
 - All pages are edited directly (no build step). Font: Inter, self-hosted in `assets/fonts/` (SIL Open Font
   License; copied from CasinoApp/fonts_cache, so no Google servers are contacted).
+- Game pages: `four-realms/`, `stock-scoop/`, `sinister-schemes/`, each `index.html` (help & FAQ) + `privacy.html`,
+  styled by `assets/site.css` (the home page keeps its own inline styles). The Four Realms and Stock Scoop apps and
+  store listings still link the older copies on nowegian.github.io/fourrealms/ and /chart-chasers/ (built from
+  CasinoApp/src and chart-chasers/src): when a policy or FAQ changes, change BOTH copies until the apps and listings
+  are moved here.
 - Images in `assets/` come from `py tools/make_assets.py`: logos from `art_in/logo_full|mark|wide.png` (ChatGPT,
   transparent, git-ignored), game cards from `../website_title_screens/<game>_banner.png` (the store feature graphics).
 - Store buttons: "Coming soon" ones are plain text; swap one for a link (`<a class="store" href=...>`) when that
