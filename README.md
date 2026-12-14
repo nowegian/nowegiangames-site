@@ -1,6 +1,12 @@
 # nowegiangames.com
 
-Studio website for Nowegian Games, served by GitHub Pages on nowegiangames.com (CNAME).
-Plain static files: edit index.html / privacy.html directly (no build step).
-App icons in assets/ come from CasinoApp/store/icon_512.png and chart-chasers/app/store/play_icon_512.png (256px webp).
-Never link the unlisted play folders (play-k7m2, play-r4q9) from here.
+Studio website for Nowegian Games, served by GitHub Pages on nowegiangames.com (CNAME; Cloudflare is DNS only).
+Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
+
+- All pages are edited directly (no build step). Font: Inter, self-hosted in `assets/fonts/` (SIL Open Font
+  License; copied from CasinoApp/fonts_cache, so no Google servers are contacted).
+- Images in `assets/` come from `py tools/make_assets.py`: logos from `art_in/logo_full|mark|wide.png` (ChatGPT,
+  transparent, git-ignored), game cards from `../website_title_screens/<game>_banner.png` (the store feature graphics).
+- Store buttons: "Coming soon" ones are plain text; swap one for a link (`<a class="store" href=...>`) when that
+  store release is live. Four Realms is Android only (no App Store button).
+- Never link the unlisted play folders (play-k7m2, play-r4q9) from here.

@@ -3,114 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nowegian Games</title>
-<meta name="description" content="Nowegian Games makes small, original games for Android and iPhone: Four Realms Slots, Stock Scoop: Stock Market RPG and Sinister Schemes: A Game of Heists.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Nowegian Games · Independent mobile game studio</title>
+<meta name="description" content="Nowegian Games is an independent studio making original mobile games: Four Realms Slots, Stock Scoop: Stock Market RPG and Sinister Schemes: A Game of Heists.">
 <link rel="canonical" href="https://nowegiangames.com/">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060914">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nowegian Games">
+<meta property="og:title" content="Nowegian Games · Independent mobile game studio">
+<meta property="og:description" content="Original mobile games: Four Realms Slots, Stock Scoop and Sinister Schemes.">
+<meta property="og:url" content="https://nowegiangames.com/">
+<meta property="og:image" content="https://nowegiangames.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg: #0c1020; --card: #161c33; --line: #ffffff1c; --text: #e8ecf4; --dim: #a3adc2; --gold: #ffc857; --teal: #4fd1c5; }
+  @font-face { font-family: "Inter"; src: url(assets/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  :root { --bg: #060914; --bg2: #0a0e1f; --panel: #0d1226; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --text: #f2f4fa; --dim: #9aa3bd; --dim2: #6f7895; --cyan: #2fd6f5; --violet: #8b5cf6; --grad: linear-gradient(100deg, #2fd6f5, #5b7cfa 50%, #9b5cf6); }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .hero { background: radial-gradient(ellipse at 50% -10%, #2b3a7a 0%, #1a2048 38%, var(--bg) 75%); padding: 64px 20px 44px; text-align: center; }
-  .mark { width: 76px; height: 76px; margin: 0 auto 16px; display: block; }
-  h1 { margin: 0; font-size: clamp(34px, 7vw, 52px); letter-spacing: .02em; line-height: 1.1; }
-  h1 span { color: var(--gold); }
-  .tag { margin: 12px auto 0; max-width: 560px; color: var(--dim); font-size: 18px; }
-  main { max-width: 880px; margin: 0 auto; padding: 8px 20px 56px; }
-  h2 { font-size: 21px; margin: 40px 0 14px; color: var(--gold); }
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-  .app { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
-  .app header { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
-  .app img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-  .app h3 { margin: 0; font-size: 20px; }
-  .app .kind { color: var(--dim); font-size: 14px; }
-  .app p { margin: 0 0 14px; }
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .badge { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--dim); }
-  .badge.soon { border-color: #4fd1c580; color: var(--teal); }
-  a.badge { text-decoration: none; color: #fff; border-color: #ffffff80; }
-  a.badge:hover { border-color: #fff; }
-  .links { margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; }
-  a { color: var(--gold); }
-  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
-  .box p { margin: 0 0 10px; } .box p:last-child { margin: 0; }
-  .btn { display: inline-block; background: var(--gold); color: #1a1405; font-weight: 700; text-decoration: none;
-    border-radius: 999px; padding: 9px 18px; margin-top: 4px; }
-  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; color: var(--dim); font-size: 14px; text-align: center; }
-  footer a { color: var(--dim); }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 50; background: #fff; color: #000; padding: 6px 10px; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+  /* header */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(6,9,20,.78); backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand img { height: 38px; width: auto; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 34px; }
+  nav a { text-decoration: none; color: var(--dim); font-size: 15px; font-weight: 500; transition: color .15s; }
+  nav a:hover, nav a.on { color: var(--text); }
+  nav .cta { color: var(--text); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 16px; }
+  nav .cta:hover { border-color: rgba(255,255,255,.35); }
+  .menu { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; isolation: isolate; padding: 96px 0 104px; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
+    background: radial-gradient(60% 70% at 85% 30%, rgba(139,92,246,.22), transparent 70%),
+                radial-gradient(50% 60% at 10% 0%, rgba(47,214,245,.14), transparent 70%),
+                linear-gradient(180deg, #070b1a, var(--bg)); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; -webkit-mask-image: radial-gradient(70% 80% at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(70% 80% at 50% 30%, #000 30%, transparent 75%); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--cyan); font-size: 13px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+  h1 { margin: 0; font-size: clamp(38px, 5.2vw, 62px); line-height: 1.04; font-weight: 750; letter-spacing: -.035em; }
+  h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin: 22px 0 0; max-width: 500px; color: var(--dim); font-size: 18px; line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 10px; font-size: 15px; font-weight: 600;
+    text-decoration: none; transition: transform .15s, background .15s, border-color .15s; }
+  .btn.primary { color: #fff; background: var(--grad); box-shadow: 0 8px 28px rgba(91,124,250,.32); }
+  .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(91,124,250,.42); }
+  .btn.ghost { color: var(--text); border: 1px solid var(--line2); background: rgba(255,255,255,.02); }
+  .btn.ghost:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.05); }
+  .btn svg { width: 16px; height: 16px; }
+
+  .show { position: relative; aspect-ratio: 1.32; }
+  .show figure { position: absolute; margin: 0; width: 72%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.4); background: #000; }
+  .show figure img { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; }
+  .show .s1 { left: 0; top: 2%; transform: rotate(-4deg); }
+  .show .s2 { right: 0; top: 30%; transform: rotate(3deg); z-index: 2; }
+  .show .s3 { left: 9%; bottom: 0; transform: rotate(-1deg); z-index: 3; }
+
+  /* sections */
+  section { padding: 104px 0; border-top: 1px solid var(--line); }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 44px; }
+  h2 { margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+  .head p { margin: 0; max-width: 420px; color: var(--dim); }
+
+  .games { display: grid; gap: 20px; }
+  .game { display: grid; grid-template-columns: 1.25fr 1fr; border-radius: 18px; overflow: hidden; background: var(--panel);
+    border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+  .game:hover { border-color: var(--line2); }
+  .game .art { position: relative; background: #000; }
+  .game .art img { width: 100%; height: 100%; aspect-ratio: 1024 / 500; object-fit: cover; }
+  .game .info { padding: 26px 34px; display: flex; flex-direction: column; justify-content: center; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tag { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--dim); background: rgba(255,255,255,.05); border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 10px; }
+  .tag.genre { color: var(--cyan); background: rgba(47,214,245,.08); border-color: rgba(47,214,245,.22); }
+  .game h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  .game p { margin: 0 0 20px; color: var(--dim); font-size: 15.5px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 10px; text-decoration: none;
+    font-size: 14px; font-weight: 600; border: 1px solid var(--line2); color: var(--text); background: rgba(255,255,255,.03); }
+  a.store { background: #fff; color: #0a0d1c; border-color: #fff; }
+  a.store:hover { background: #e6ebff; }
+  .store .dot { width: 7px; height: 7px; border-radius: 50%; background: #f5b83d; box-shadow: 0 0 0 3px rgba(245,184,61,.18); }
+  a.store .dot { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.22); }
+  .store span { color: var(--dim); font-weight: 500; }
+  .links { display: flex; gap: 22px; font-size: 14px; }
+  .links a { color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent; }
+  .links a:hover { color: var(--text); border-color: var(--line2); }
+
+  .band { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px 38px; border-radius: 18px;
+    background: linear-gradient(100deg, rgba(47,214,245,.10), rgba(139,92,246,.16)); border: 1px solid rgba(139,92,246,.28); }
+  .band h3 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .band p { margin: 0; color: var(--dim); max-width: 620px; }
+
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+  .about p { color: var(--dim); font-size: 17px; margin: 0 0 16px; }
+  .about h2 + p { margin-top: 24px; }
+  .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .facts li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .facts b { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim2); padding-top: 2px; }
+  .facts span { color: var(--text); }
+
+  .support { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
+  .support .mail { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 18px; font-weight: 600; text-decoration: none; color: var(--text);
+    border-bottom: 1px solid var(--line2); padding-bottom: 4px; }
+  .support .mail:hover { border-color: var(--cyan); }
+  .support p { color: var(--dim); margin: 18px 0 0; }
+  .help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: start; }
+  .help div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .help b { display: block; font-weight: 600; margin-bottom: 10px; }
+  .help a { display: block; color: var(--dim); text-decoration: none; font-size: 14px; padding: 2px 0; }
+  .help a:hover { color: var(--text); }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 40px; color: var(--dim2); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+  footer img { height: 28px; width: auto; opacity: .9; }
+  footer .fl { display: flex; gap: 24px; flex-wrap: wrap; }
+  footer a { color: var(--dim); text-decoration: none; } footer a:hover { color: var(--text); }
+  footer .note { flex-basis: 100%; font-size: 13px; }
+
+  @media (max-width: 960px) {
+    .hero { padding: 64px 0 72px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .show { max-width: 620px; width: 100%; margin: 0 auto; }
+    .game { grid-template-columns: 1fr; }
+    .game .info { padding: 26px 26px 30px; }
+    .head { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .about, .support { grid-template-columns: 1fr; gap: 36px; }
+    section { padding: 76px 0; }
+  }
+  @media (max-width: 720px) {
+    .menu { display: block; }
+    nav ul { display: none; position: absolute; right: 16px; top: 62px; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px;
+      background: #0c1124; border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.6); min-width: 190px; }
+    nav.open ul { display: flex; }
+    nav ul a { display: block; padding: 10px 12px; color: var(--text); }
+    nav .cta { border: 0; }
+    .band { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    .help { grid-template-columns: 1fr; }
+    .facts li { grid-template-columns: 1fr; gap: 4px; }
+    .brand img { height: 34px; }
+    .actions .btn, .band .btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#games">Skip to our games</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nowegian Games home"><img src="assets/logo_wide.webp" alt="Nowegian Games" width="627" height="160"></a>
+    <nav id="nav" aria-label="Main">
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navlist">
+        <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M1 2h22M1 9h22M1 16h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <ul id="navlist">
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a class="cta" href="#testers">Play early</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <div class="hero">
-  <img class="mark" src="assets/favicon.svg" alt="">
-  <h1>Nowegian <span>Games</span></h1>
-  <p class="tag">Small, original games for Android and iPhone. Play money only: nothing to cash out, nothing to win.</p>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Independent game studio</p>
+      <h1>Original games with <em>big personalities.</em></h1>
+      <p class="lead">Nowegian Games creates original mobile games for Android and iPhone, with new worlds and characters designed for every game, built to be played again and again.</p>
+      <div class="actions">
+        <a class="btn primary" href="#games">Explore our games
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="#testers">Join the testers</a>
+      </div>
+    </div>
+    <div class="show" aria-hidden="true">
+      <figure class="s1"><img src="assets/game_fourrealms.webp" alt="" width="1024" height="500"></figure>
+      <figure class="s2"><img src="assets/game_sinisterschemes.webp" alt="" width="1024" height="500"></figure>
+      <figure class="s3"><img src="assets/game_stockscoop.webp" alt="" width="1024" height="500"></figure>
+    </div>
+  </div>
 </div>
 
 <main>
-  <h2>Our games</h2>
-  <div class="apps">
-    <article class="app">
-      <header>
-        <img src="assets/fourrealms.webp" alt="Four Realms Slots icon">
-        <div><h3>Four Realms Slots</h3><div class="kind">Slot games · Adults 18+</div></div>
-      </header>
-      <p>Four original fantasy slot games in one free app: Ember Forge, Frostfang Hollow, Firefly Glen and Moonhorn.
-        Free games, Hold &amp; Spin bonuses and jackpots, all with play money that can't be bought or cashed out.</p>
-      <div class="badges"><span class="badge soon">Google Play · in testing</span><span class="badge">Free</span></div>
-      <div class="links">
-        <a href="https://nowegian.github.io/fourrealms/">Help &amp; FAQ</a>
-        <a href="https://nowegian.github.io/fourrealms/privacy.html">Privacy policy</a>
+  <section id="games">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">Our games</p><h2>Three worlds, one studio.</h2></div>
+        <p>Every game is free to download. Our games use play money only and never offer real-money gambling or prizes.</p>
       </div>
-    </article>
 
-    <article class="app">
-      <header>
-        <img src="assets/chartchasers.webp" alt="Stock Scoop icon">
-        <div><h3>Stock Scoop: Stock Market RPG</h3><div class="kind">Strategy game · Ages 13+</div></div>
-      </header>
-      <p>Start as a junior analyst with a play-money book. Get the scoop on made-up companies, sort the real clues from the fakes,
-        bet UP or DOWN before the news breaks, and climb from Junior to Partner.</p>
-      <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6845100615">App Store · iPhone</a><span class="badge soon">Google Play · in testing</span><span class="badge">Free to start</span></div>
-      <div class="links">
-        <a href="https://nowegian.github.io/chart-chasers/">Help &amp; FAQ</a>
-        <a href="https://nowegian.github.io/chart-chasers/privacy.html">Privacy policy</a>
+      <div class="games">
+        <article class="game">
+          <div class="art"><img src="assets/game_fourrealms.webp" alt="Four Realms Slots key art: fire, ice, forest and moon realms" width="1024" height="500" loading="lazy"></div>
+          <div class="info">
+            <div class="tags"><span class="tag genre">Slots</span><span class="tag">Adults 18+</span><span class="tag">Android</span></div>
+            <h3>Four Realms Slots</h3>
+            <p>Four original fantasy slot games in one free app, with free games, Hold &amp; Spin bonuses and jackpots. Play money only: it can't be bought or cashed out.</p>
+            <div class="stores"><span class="store"><i class="dot"></i>Google Play <span>· Coming soon</span></span></div>
+            <div class="links"><a href="https://nowegian.github.io/fourrealms/">Help &amp; FAQ</a><a href="https://nowegian.github.io/fourrealms/privacy.html">Privacy policy</a></div>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="art"><img src="assets/game_stockscoop.webp" alt="Stock Scoop key art: an analyst cheering at his trading desk" width="1024" height="500" loading="lazy"></div>
+          <div class="info">
+            <div class="tags"><span class="tag genre">Strategy RPG</span><span class="tag">Ages 13+</span><span class="tag">iPhone · Android</span></div>
+            <h3>Stock Scoop: Stock Market RPG</h3>
+            <p>Start as a junior analyst with a play-money book. Sort the real clues from the fakes, call the market before the news breaks, and climb to Partner.</p>
+            <div class="stores">
+              <a class="store" href="https://apps.apple.com/app/id6845100615"><i class="dot"></i>App Store</a>
+              <span class="store"><i class="dot"></i>Google Play <span>· Coming soon</span></span>
+            </div>
+            <div class="links"><a href="https://nowegian.github.io/chart-chasers/">Help &amp; FAQ</a><a href="https://nowegian.github.io/chart-chasers/privacy.html">Privacy policy</a></div>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="art"><img src="assets/game_sinisterschemes.webp" alt="Sinister Schemes key art: the villain outside his mountain lair" width="1024" height="500" loading="lazy"></div>
+          <div class="info">
+            <div class="tags"><span class="tag genre">Puzzle adventure</span><span class="tag">Ages 13+</span><span class="tag">iPhone · Android</span></div>
+            <h3>Sinister Schemes: A Game of Heists</h3>
+            <p>Become a brand-new super-villain. Crack safes, dodge lasers and slip past guards, then spend the loot building your lair room by room. Nothing to buy.</p>
+            <div class="stores">
+              <span class="store"><i class="dot"></i>Google Play &amp; App Store <span>· Coming soon</span></span>
+            </div>
+            <div class="links"><a href="sinister-schemes/">Help &amp; FAQ</a><a href="sinister-schemes/privacy.html">Privacy policy</a></div>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="app">
-      <header>
-        <img src="assets/sinisterschemes.webp" alt="Sinister Schemes icon">
-        <div><h3>Sinister Schemes: A Game of Heists</h3><div class="kind">Puzzle adventure · Ages 13+</div></div>
-      </header>
-      <p>Become a brand-new super-villain. Crack safes, dodge lasers, slip past guards and outrun the police, then spend the
-        loot building your lair room by room. Free, with nothing to buy.</p>
-      <div class="badges"><span class="badge soon">Coming soon</span><span class="badge">Free</span></div>
-      <div class="links">
-        <a href="sinister-schemes/">Help &amp; FAQ</a>
-        <a href="sinister-schemes/privacy.html">Privacy policy</a>
+
+      <div class="band" id="testers">
+        <div>
+          <h3>Play before release</h3>
+          <p>Join our testers group to try new games on Google Play before launch and help shape what we build next. Ask to join with the Google account you use on your Android phone.</p>
+        </div>
+        <a class="btn primary" href="https://groups.google.com/g/nowegiangames-testers">Join the testers
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-    </article>
-  </div>
+    </div>
+  </section>
 
-  <h2>Play before release</h2>
-  <div class="box">
-    <p>Both games are in closed testing on Google Play. Want to try them early and tell us what you think?
-      Ask to join the testers group with the Google account you use on your Android phone. Once you're approved,
-      you can install the test versions from Google Play.</p>
-    <a class="btn" href="https://groups.google.com/g/nowegiangames-testers">Join the testers group</a>
-  </div>
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>An independent studio, built around original ideas.</h2>
+        <p>Nowegian Games makes mobile games with original worlds and characters. We focus on fun, replayable experiences
+          that mix strategy, progression and excitement, from fantasy slot realms to stock-market detective work and super-villain heists.</p>
+        <p>Our games are made to be enjoyed, not to pressure you: play money only, no real-money gambling, and no prizes.</p>
+        <p>Our artwork is created with the help of AI image tools.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Games</b><span>Four Realms Slots, Stock Scoop, Sinister Schemes</span></li>
+        <li><b>Platforms</b><span>Android and iPhone</span></li>
+        <li><b>Approach</b><span>Original game designs and characters</span></li>
+        <li><b>Contact</b><span><a href="mailto:support@nowegiangames.com">support@nowegiangames.com</a></span></li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <div class="box">
-    <p>Questions, problems or ideas? Email <a href="mailto:support@nowegiangames.com">support@nowegiangames.com</a>.
-      Please say which game and which phone you use.</p>
-  </div>
-
-  <footer>
-    <a href="privacy.html">Privacy</a> · Play money only: our games offer no real-money gambling and no prizes ·
-    © 2026 Nowegian Games
-  </footer>
+  <section id="support">
+    <div class="wrap support">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2>Need a hand?</h2>
+        <p>Questions, problems or ideas: email us and say which game and which phone you use.</p>
+        <a class="mail" href="mailto:support@nowegiangames.com">support@nowegiangames.com
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="help">
+        <div><b>Four Realms Slots</b><a href="https://nowegian.github.io/fourrealms/">Help &amp; FAQ</a><a href="https://nowegian.github.io/fourrealms/privacy.html">Privacy policy</a></div>
+        <div><b>Stock Scoop</b><a href="https://nowegian.github.io/chart-chasers/">Help &amp; FAQ</a><a href="https://nowegian.github.io/chart-chasers/privacy.html">Privacy policy</a></div>
+        <div><b>Sinister Schemes</b><a href="sinister-schemes/">Help &amp; FAQ</a><a href="sinister-schemes/privacy.html">Privacy policy</a></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo_wide.webp" alt="Nowegian Games" width="627" height="160" loading="lazy">
+    <div class="fl"><a href="#games">Games</a><a href="#about">About</a><a href="#support">Support</a><a href="privacy.html">Privacy</a></div>
+    <div class="note">© 2026 Nowegian Games. All rights reserved. Play money only: our games offer no real-money gambling and no prizes.</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav'), btn = nav.querySelector('.menu');
+    btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+    var links = nav.querySelectorAll('ul a:not(.cta)'), ids = ['games', 'about', 'support'];
+    function mark() {
+      var cur = '';
+      ids.forEach(function (id) { var el = document.getElementById(id); if (el.getBoundingClientRect().top < innerHeight * .4) cur = id; });
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+    }
+    addEventListener('scroll', mark, { passive: true }); mark();
+  })();
+</script>
 </body>
 </html>
