@@ -126,3 +126,5 @@ footer .note { flex-basis: 100%; font-size: 13px; }
 .lightbox .nav { top: 50%; transform: translateY(-50%); }
 .lightbox .prev { left: 14px; right: auto; } .lightbox .next { right: 14px; }
 @media (max-width: 600px) { .shots a { width: 158px; } .lightbox .nav { display: none; } }
+
+.trailer { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; margin: 0 0 28px; border-radius: 14px; border: 1px solid var(--line2); background: #000; }
