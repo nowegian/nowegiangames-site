@@ -1,1 +1,6 @@
 art_in/
+
+# local only: launch config, YouTube banner + Shorts and their script
+.claude/
+youtube/
+tools/yt_banner.py
