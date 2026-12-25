@@ -5,7 +5,7 @@ Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
 
 - All pages are edited directly (no build step). Font: Inter, self-hosted in `assets/fonts/` (SIL Open Font
   License; copied from CasinoApp/fonts_cache, so no Google servers are contacted).
-- Game pages: `four-realms/`, `sinister-schemes/`, each `index.html` (help & FAQ) + `privacy.html`,
+- Game pages: `four-realms/`, `sinister-schemes/`, `profit-prestige/`, `barn-to-big-time/`, each `index.html` (help & FAQ) + `privacy.html`,
   styled by `assets/site.css` (the home page keeps its own inline styles). The Four Realms app and store listing
   still link the older copy on nowegian.github.io/fourrealms/ (built from CasinoApp/src): when a policy or FAQ
   changes, change BOTH copies until the app and listing are moved here.
@@ -13,7 +13,7 @@ Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
   (noindex, linked from nowhere), kept because its Play/App Store listings name that URL as the app's privacy policy.
   Delete it only once the app is off both stores.
 - Screenshots: `assets/shots/<game>_<n>.webp` (360 wide) + `_lg.webp` (720, opened by `assets/gallery.js`), cut from
-  the raw store shots (CasinoApp/store/play/phone_*, LairLord/app/store/shots/phone/).
+  the raw store shots (CasinoApp/store/play/phone_*, LairLord/app/store/shots/phone/, HockeyGame/app/store/shots/phone/).
   Retake them after a big visual change to a game.
 - Images in `assets/` come from `py tools/make_assets.py`: logos from `art_in/logo_full|mark|wide.png` (ChatGPT,
   transparent, git-ignored), game cards from `../website_title_screens/<game>_banner.png` (the store feature graphics).

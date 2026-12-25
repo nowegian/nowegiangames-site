@@ -70,7 +70,8 @@ og.alpha_composite(lg, ((1200 - lg.width) // 2, (630 - lg.height) // 2))
 og.convert('RGB').save(os.path.join(OUT, 'og.png'), optimize=True)
 
 for gid, src in [('fourrealms', 'fourrealms_banner.png'),
-                 ('sinisterschemes', 'sinisterschemes_banner.png')]:
+                 ('sinisterschemes', 'sinisterschemes_banner.png'),
+                 ('barntobigtime', 'barntobigtime_banner.png')]:
     Image.open(os.path.join(SHOTS, src)).convert('RGB').save(os.path.join(OUT, 'game_' + gid + '.webp'), quality=84)
 
 for f in sorted(os.listdir(OUT)):
