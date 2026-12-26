@@ -17,5 +17,5 @@ Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
   Retake them after a big visual change to a game.
 - Images in `assets/` come from `py tools/make_assets.py`: logos from `art_in/logo_full|mark|wide.png` (ChatGPT,
   transparent, git-ignored), game cards from `../website_title_screens/<game>_banner.png` (the store feature graphics).
-- Store buttons: "Coming soon" ones are plain text; swap one for a link (`<a class="store" href=...>`) when that
-  store release is live. Four Realms is Android only (no App Store button).
+- Store buttons: "Coming soon" ones are plain text; swap one for the store badge (`<a class="badge" href=...>` with
+  `assets/badge-googleplay.png` or `badge-appstore.svg`, never altered) when that store release is live, and keep the trademark line in the footer. Four Realms is Android only (no App Store button).
