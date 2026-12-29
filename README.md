@@ -15,6 +15,7 @@ Plain static files, no server. Preview: launch config `StudioSite` (port 8778).
 - Screenshots: `assets/shots/<game>_<n>.webp` (360 wide) + `_lg.webp` (720, opened by `assets/gallery.js`), cut from
   the raw store shots (CasinoApp/store/play/promo_v2/0*.png, LairLord/app/store/shots/phone/, HockeyGame/app/store/shots/phone/).
   Retake them after a big visual change to a game.
+  When an image is replaced under the same file name, change the `?v=<date>` on its links so browsers drop the old copy.
 - Images in `assets/` come from `py tools/make_assets.py`: logos from `art_in/logo_full|mark|wide.png` (ChatGPT,
   transparent, git-ignored), game cards from `../website_title_screens/<game>_banner.png` (the store feature graphics).
 - Store buttons: "Coming soon" ones are plain text; swap one for the store badge (`<a class="badge" href=...>` with
